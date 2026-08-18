@@ -74,4 +74,3 @@ class LiteLLMClient(RESTClient):
             if e.status_code == 404:
                 return None
             raise
-

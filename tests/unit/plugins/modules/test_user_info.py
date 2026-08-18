@@ -99,6 +99,7 @@ def test_user_not_found_404_exception(mock_am, mock_gcm):
     mod, res = _make_module({'user_id': 'missing'})
     # exit_json must raise to stop execution in the 404 handler,
     # otherwise the code falls through to fail_json on line 87.
+
     def _exit(**kw):
         res['exit'].update(kw)
         raise SystemExit(0)

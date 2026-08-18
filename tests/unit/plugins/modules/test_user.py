@@ -372,6 +372,7 @@ def test_409_conflict_falls_back_to_update(mock_am, mock_gcm):
     })
     # exit_json must raise to stop execution in the 409 handler,
     # otherwise the code falls through to fail_json on line 243.
+
     def _exit(**kw):
         res['exit'].update(kw)
         raise SystemExit(0)

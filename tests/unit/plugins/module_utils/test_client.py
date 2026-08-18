@@ -72,8 +72,9 @@ def test_update_key(client):
 
 def test_delete_keys(client):
     """Verify delete_keys sends POST with keys list."""
-    with patch.object(client._request, 'open', return_value=_mock_response(200, {'deleted_keys': ['sk-1']})) as mock_open:
-        result = client.delete_keys(['sk-1'])
+    with patch.object(client._request, 'open',
+                      return_value=_mock_response(200, {'deleted_keys': ['sk-1']})) as mock_open:
+        client.delete_keys(['sk-1'])
     call_kwargs = mock_open.call_args
     body = json.loads(call_kwargs.kwargs.get('data', call_kwargs[1].get('data', b'{}')))
     assert body == {'keys': ['sk-1']}
@@ -102,7 +103,7 @@ def test_list_keys_no_filters(client):
     """Verify list_keys without filters still sends return_full_object."""
     keys = []
     with patch.object(client._request, 'open', return_value=_mock_response(200, keys)) as mock_open:
-        result = client.list_keys()
+        client.list_keys()
     url = mock_open.call_args.kwargs.get('url', mock_open.call_args[1].get('url', ''))
     assert 'return_full_object=true' in url
 
